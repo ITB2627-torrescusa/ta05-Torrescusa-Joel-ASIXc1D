@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detalle del proyecto Servidor web.">
+  <meta name="author" content="Tu Nombre">
+  <title>Servidor web · Tu Nombre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Tu Nombre, inicio">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="currentColor"/><path d="M12 11l-6 6 6 6M22 11l6 6-6 6" fill="none" stroke="var(--paper)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Tu Nombre</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menú</button>
+    <nav id="mainNav" class="main-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="sobre-mi.html">Sobre mí</a></li>
+        <li><a href="companero.html">Mi compañero</a></li>
+        <li><a href="proyectos.html" aria-current="page">Proyectos</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar a modo oscuro">Oscuro</button>
+    <select class="lang-select" id="langSelect" aria-label="Idioma">
+      <option value="es" lang="es">Español</option>
+      <option value="ca" lang="ca">Català</option>
+      <option value="en" lang="en">English</option>
+    </select>
+  </header>
+
+  <main>
+    <section aria-labelledby="t1">
+      <p><a href="proyectos.html">&larr; Volver a proyectos</a></p>
+      <h1 id="t1">Servidor web</h1>
+      <p>Instalación de un servidor web en Linux con una página publicada.</p>
+      <img class="hero-img" src="img/proyecto2.jpg" alt="Imagen del proyecto Servidor web" width="900" height="500">
+    </section>
+
+    <section class="about" aria-labelledby="t2">
+      <article>
+        <header><h2 id="t2">Descripción</h2></header>
+        <p>Explica aquí el objetivo del proyecto, qué problema resuelve y cómo lo hiciste, paso a paso.</p>
+        <p>Añade qué aprendiste y qué mejorarías si lo repitieras.</p>
+        <a class="btn" href="contacto.html">Hablemos de este proyecto</a>
+      </article>
+      <aside aria-labelledby="t3">
+        <h2 id="t3">Tecnologías</h2>
+        <ul class="tags">
+          <li>Linux</li>
+          <li>Apache</li>
+          <li>HTML y CSS</li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Tu Nombre. Todos los derechos reservados.</p>
+    <ul>
+      <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </footer>
+
+</body>
+</html>

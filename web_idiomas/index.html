@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio personal de un estudiante de ASIR: proyectos de sistemas, redes y desarrollo web.">
+  <meta name="author" content="Tu Nombre">
+  <meta name="keywords" content="portfolio, ASIR, sistemas, redes, HTML, CSS, JavaScript">
+  <title>Tu Nombre · Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Tu Nombre, inicio">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="currentColor"/><path d="M12 11l-6 6 6 6M22 11l6 6-6 6" fill="none" stroke="var(--paper)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Tu Nombre</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menú</button>
+    <nav id="mainNav" class="main-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html" aria-current="page">Inicio</a></li>
+        <li><a href="sobre-mi.html">Sobre mí</a></li>
+        <li><a href="companero.html">Mi compañero</a></li>
+        <li><a href="proyectos.html">Proyectos</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar a modo oscuro">Oscuro</button>
+    <select class="lang-select" id="langSelect" aria-label="Idioma">
+      <option value="es" lang="es">Español</option>
+      <option value="ca" lang="ca">Català</option>
+      <option value="en" lang="en">English</option>
+    </select>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="greeting" id="greeting">Hola</p>
+      <h1 id="hero-title">Soy Tu Nombre, administrador de sistemas en formación.</h1>
+      <div class="terminal" role="img" aria-label="Terminal con datos de presentación">
+        <p><span class="prompt">$</span> whoami</p>
+        <p class="out">Tu Nombre, estudiante de ASIR en el Institut Tecnològic de Barcelona</p>
+        <p><span class="prompt">$</span> ls proyectos/</p>
+        <p class="out">redes-oficina&nbsp;&nbsp;servidor-web</p>
+      </div>
+      <a class="btn" href="proyectos.html">Ver todos los proyectos</a>
+    </section>
+
+    <section class="about" aria-labelledby="about-title">
+      <article>
+        <header><h2 id="about-title">Presentación</h2></header>
+        <p>Estudio el ciclo de Administración de Sistemas Informáticos en Red. Me interesa montar y mantener redes, servidores y webs que funcionen de forma estable.</p>
+        <p>Esta web es mi práctica del módulo de Lenguajes de Marcas: HTML semántico, CSS responsivo y JavaScript.</p>
+      </article>
+      <aside aria-labelledby="skills-title">
+        <h2 id="skills-title">Herramientas</h2>
+        <ul class="tags">
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git</li><li>Linux</li><li>Redes</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="featured" aria-labelledby="featured-title">
+      <h2 id="featured-title">Proyectos destacados</h2>
+      <div class="cards">
+        <article class="card">
+          <img src="img/proyecto1.jpg" alt="Esquema de la red de una oficina pequeña" width="600" height="360" loading="lazy">
+          <h3>Red de una oficina</h3>
+          <p>Diseño y configuración de una red con VLAN para tres departamentos.</p>
+          <a class="btn" href="proyecto1.html">Ver detalle</a>
+        </article>
+        <article class="card">
+          <img src="img/proyecto2.jpg" alt="Panel de un servidor web en funcionamiento" width="600" height="360" loading="lazy">
+          <h3>Servidor web</h3>
+          <p>Instalación de un servidor web en Linux con una página publicada.</p>
+          <a class="btn" href="proyecto2.html">Ver detalle</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Tu Nombre. Todos los derechos reservados.</p>
+    <ul>
+      <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </footer>
+
+</body>
+</html>

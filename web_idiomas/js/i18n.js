@@ -11,7 +11,7 @@ const TEXTOS = [
   ["Contacto", "Contacte", "Contact"],
   ["Idioma", "Idioma", "Language"],
   ["Navegación principal", "Navegació principal", "Main navigation"],
-  ["Tu Nombre, inicio", "Tu Nombre, inici", "Tu Nombre, home"],
+  ["Joel Torrescusa Gil, inicio", "Joel Torrescusa Gil, inici", "Joel Torrescusa Gil, home"],
   ["Oscuro", "Fosc", "Dark"],
   ["Claro", "Clar", "Light"],
   ["Cambiar a modo oscuro", "Canvia al mode fosc", "Switch to dark mode"],

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Listado de todos mis proyectos." es="Listado de todos mis proyectos." ca="Llistat de tots els meus projectes." en="List of all my projects.">
+  <meta name="author" content="Tu Nombre">
+  <title es="Proyectos · Tu Nombre" ca="Projectes · Tu Nombre" en="Projects · Tu Nombre">Proyectos · Tu Nombre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Tu Nombre, inicio" es="Tu Nombre, inicio" ca="Tu Nombre, inici" en="Tu Nombre, home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="currentColor"/><path d="M12 11l-6 6 6 6M22 11l6 6-6 6" fill="none" stroke="var(--paper)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Tu Nombre</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" es="Menú" ca="Menú" en="Menu">Menú</button>
+    <nav id="mainNav" class="main-nav" aria-label="Navegación principal" es="Navegación principal" ca="Navegació principal" en="Main navigation">
+      <ul>
+        <li><a href="index.html" es="Inicio" ca="Inici" en="Home">Inicio</a></li>
+        <li><a href="sobre-mi.html" es="Sobre mí" ca="Sobre mi" en="About me">Sobre mí</a></li>
+        <li><a href="companero.html" es="Mi compañero" ca="El meu company" en="My teammate">Mi compañero</a></li>
+        <li><a href="proyectos.html" aria-current="page" es="Proyectos" ca="Projectes" en="Projects">Proyectos</a></li>
+        <li><a href="contacto.html" es="Contacto" ca="Contacte" en="Contact">Contacto</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" data-dinamico es="Oscuro|Claro" ca="Fosc|Clar" en="Dark|Light">Oscuro</button>
+    <select class="lang-select" id="langSelect" aria-label="Idioma" es="Idioma" ca="Idioma" en="Language">
+      <option value="es" lang="es">Español</option>
+      <option value="ca" lang="ca">Català</option>
+      <option value="en" lang="en">English</option>
+    </select>
+  </header>
+
+  <main>
+    <section class="featured" aria-labelledby="t1">
+      <h1 id="t1" es="Todos los proyectos" ca="Tots els projectes" en="All projects">Todos los proyectos</h1>
+      <p es="Los dos primeros tienen página de detalle." ca="Els dos primers tenen pàgina de detall." en="The first two have a detail page.">Los dos primeros tienen página de detalle.</p>
+      <div class="cards">
+        <article class="card">
+          <h3 es="Red de una oficina" ca="Xarxa d'una oficina" en="Office network">Red de una oficina</h3>
+          <p es="VLAN para tres departamentos." ca="VLAN per a tres departaments." en="VLANs for three departments.">VLAN para tres departamentos.</p>
+          <a class="btn" href="proyecto1.html" es="Ver detalle" ca="Veure el detall" en="View details">Ver detalle</a>
+        </article>
+        <article class="card">
+          <h3 es="Servidor web" ca="Servidor web" en="Web server">Servidor web</h3>
+          <p es="Servidor web en Linux con página publicada." ca="Servidor web a Linux amb pàgina publicada." en="Linux web server with a published page.">Servidor web en Linux con página publicada.</p>
+          <a class="btn" href="proyecto2.html" es="Ver detalle" ca="Veure el detall" en="View details">Ver detalle</a>
+        </article>
+        <article class="card">
+          <h3 es="Script de copias de seguridad" ca="Script de còpies de seguretat" en="Backup script">Script de copias de seguridad</h3>
+          <p es="Automatización con Bash (añade el detalle)." ca="Automatització amb Bash (afegeix el detall)." en="Automation with Bash (add the details).">Automatización con Bash (añade el detalle).</p>
+          <p class="soon" es="Detalle próximamente" ca="Detall properament" en="Details coming soon">Detalle próximamente</p>
+        </article>
+        <article class="card">
+          <h3 es="Portfolio personal" ca="Portfolio personal" en="Personal portfolio">Portfolio personal</h3>
+          <p es="Esta misma web, hecha con HTML, CSS y JS." ca="Aquesta mateixa web, feta amb HTML, CSS i JS." en="This very website, built with HTML, CSS and JS.">Esta misma web, hecha con HTML, CSS y JS.</p>
+          <p class="soon" es="Detalle próximamente" ca="Detall properament" en="Details coming soon">Detalle próximamente</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> <span es="Tu Nombre. Todos los derechos reservados." ca="Tu Nombre. Tots els drets reservats." en="Tu Nombre. All rights reserved.">Tu Nombre. Todos los derechos reservados.</span></p>
+    <ul>
+      <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </footer>
+
+</body>
+</html>

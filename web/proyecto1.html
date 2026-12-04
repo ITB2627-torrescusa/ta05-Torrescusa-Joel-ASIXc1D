@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detalle del proyecto Red de una oficina." es="Detalle del proyecto Red de una oficina." ca="Detall del projecte Xarxa d'una oficina." en="Details of the Office network project.">
+  <meta name="author" content="Tu Nombre">
+  <title es="Red de una oficina · Tu Nombre" ca="Xarxa d'una oficina · Tu Nombre" en="Office network · Tu Nombre">Red de una oficina · Tu Nombre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Tu Nombre, inicio" es="Tu Nombre, inicio" ca="Tu Nombre, inici" en="Tu Nombre, home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="currentColor"/><path d="M12 11l-6 6 6 6M22 11l6 6-6 6" fill="none" stroke="var(--paper)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Tu Nombre</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" es="Menú" ca="Menú" en="Menu">Menú</button>
+    <nav id="mainNav" class="main-nav" aria-label="Navegación principal" es="Navegación principal" ca="Navegació principal" en="Main navigation">
+      <ul>
+        <li><a href="index.html" es="Inicio" ca="Inici" en="Home">Inicio</a></li>
+        <li><a href="sobre-mi.html" es="Sobre mí" ca="Sobre mi" en="About me">Sobre mí</a></li>
+        <li><a href="companero.html" es="Mi compañero" ca="El meu company" en="My teammate">Mi compañero</a></li>
+        <li><a href="proyectos.html" aria-current="page" es="Proyectos" ca="Projectes" en="Projects">Proyectos</a></li>
+        <li><a href="contacto.html" es="Contacto" ca="Contacte" en="Contact">Contacto</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" data-dinamico es="Oscuro|Claro" ca="Fosc|Clar" en="Dark|Light">Oscuro</button>
+    <select class="lang-select" id="langSelect" aria-label="Idioma" es="Idioma" ca="Idioma" en="Language">
+      <option value="es" lang="es">Español</option>
+      <option value="ca" lang="ca">Català</option>
+      <option value="en" lang="en">English</option>
+    </select>
+  </header>
+
+  <main>
+    <section aria-labelledby="t1">
+      <p><a href="proyectos.html" es="← Volver a proyectos" ca="← Tornar als projectes" en="← Back to projects">&larr; Volver a proyectos</a></p>
+      <h1 id="t1" es="Red de una oficina" ca="Xarxa d'una oficina" en="Office network">Red de una oficina</h1>
+      <p es="Diseño y configuración de una red con VLAN para tres departamentos." ca="Disseny i configuració d'una xarxa amb VLAN per a tres departaments." en="Design and setup of a VLAN network for three departments.">Diseño y configuración de una red con VLAN para tres departamentos.</p>
+      <img class="hero-img" src="img/proyecto1.jpg" alt="Imagen del proyecto Red de una oficina" width="900" height="500" es="Imagen del proyecto Red de una oficina" ca="Imatge del projecte Xarxa d'una oficina" en="Image of the Office network project">
+    </section>
+
+    <section class="about" aria-labelledby="t2">
+      <article>
+        <header><h2 id="t2" es="Descripción" ca="Descripció" en="Description">Descripción</h2></header>
+        <p es="Explica aquí el objetivo del proyecto, qué problema resuelve y cómo lo hiciste, paso a paso." ca="Explica aquí l'objectiu del projecte, quin problema resol i com ho vas fer, pas a pas." en="Explain here the project's goal, the problem it solves and how you did it, step by step.">Explica aquí el objetivo del proyecto, qué problema resuelve y cómo lo hiciste, paso a paso.</p>
+        <p es="Añade qué aprendiste y qué mejorarías si lo repitieras." ca="Afegeix què vas aprendre i què milloraries si ho repetissis." en="Add what you learned and what you would improve if you did it again.">Añade qué aprendiste y qué mejorarías si lo repitieras.</p>
+        <a class="btn" href="contacto.html" es="Hablemos de este proyecto" ca="Parlem d'aquest projecte" en="Let's talk about this project">Hablemos de este proyecto</a>
+      </article>
+      <aside aria-labelledby="t3">
+        <h2 id="t3" es="Tecnologías" ca="Tecnologies" en="Technologies">Tecnologías</h2>
+        <ul class="tags">
+          <li>VLAN</li>
+          <li>Switching</li>
+          <li>Cisco Packet Tracer</li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> <span es="Tu Nombre. Todos los derechos reservados." ca="Tu Nombre. Tots els drets reservats." en="Tu Nombre. All rights reserved.">Tu Nombre. Todos los derechos reservados.</span></p>
+    <ul>
+      <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </footer>
+
+</body>
+</html>

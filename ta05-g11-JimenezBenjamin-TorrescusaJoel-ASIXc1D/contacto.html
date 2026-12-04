@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<script>try{document.documentElement.dataset.tema=localStorage.getItem("tema")||"oscuro"}catch(e){document.documentElement.dataset.tema="oscuro"}</script>
+<title>TA05</title>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="contacto">
+<script src="js/main.js"></script>
+<main>
+  <h1 es="Contacto" ca="Contacte" en="Contact"></h1>
+  <ul class="datos"><li>GitHub: github.com/tu-usuario</li><li>Email: tu@correo.com</li></ul>
+  <form id="formulario">
+    <label for="nombre" es="Nombre" ca="Nom" en="Name"></label>
+    <input id="nombre" required>
+    <label for="mensaje" es="Mensaje" ca="Missatge" en="Message"></label>
+    <textarea id="mensaje" rows="4" required></textarea>
+    <button type="submit" es="Enviar mensaje" ca="Enviar missatge" en="Send message"></button>
+  </form>
+  <p id="gracias" hidden es="¡Mensaje enviado! Gracias por escribirnos." ca="Missatge enviat! Gràcies per escriure'ns." en="Message sent! Thanks for writing to us."></p>
+</main>
+</body>
+</html>

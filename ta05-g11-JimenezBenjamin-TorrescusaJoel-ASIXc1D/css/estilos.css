@@ -1,0 +1,523 @@
+/* =========================================================
+   TA05 - Estilos globales y Topología Router-on-a-Stick + VLANs
+   ========================================================= */
+
+:root,
+[data-tema="oscuro"] {
+  --bg: #0b0f14;
+  --bg-elevated: #111822;
+  --bg-card: #131b26;
+  --grid-dot: rgba(148, 163, 184, 0.16);
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --border: #243040;
+  --accent-green: #10b981;
+  --accent-purple: #7c7ce0;
+  --accent-orange: #d97706;
+  --ring-orange: #f59e0b;
+  --accent-slate: #7c8999;
+  --vlan10-fill: rgba(124, 124, 224, 0.05);
+  --vlan20-fill: rgba(16, 185, 129, 0.05);
+  --vlan30-fill: rgba(124, 137, 153, 0.05);
+  --node-fill-dark: #141c27;
+  --node-fill-green: #0d231f;
+  --node-fill-router: #2a333f;
+  --node-fill-switch: #121822;
+  --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", "Fira Code", Menlo, Monaco, Consolas, monospace;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+}
+
+[data-tema="claro"] {
+  --bg: #f4f7fa;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --grid-dot: rgba(100, 116, 139, 0.22);
+  --text: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+  --accent-green: #059669;
+  --accent-purple: #5b5bd6;
+  --accent-orange: #d97706;
+  --ring-orange: #d97706;
+  --accent-slate: #64748b;
+  --vlan10-fill: rgba(91, 91, 214, 0.06);
+  --vlan20-fill: rgba(5, 150, 105, 0.06);
+  --vlan30-fill: rgba(100, 116, 139, 0.06);
+  --node-fill-dark: #ffffff;
+  --node-fill-green: #ecfdf5;
+  --node-fill-router: #e2e8f0;
+  --node-fill-switch: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* =========================================================
+   Cabecera y Mapa de Red interactivo (VLAN 30 debajo de sw1)
+   ========================================================= */
+
+.red-header {
+  position: relative;
+  width: 100%;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--grid-dot) 1.3px, transparent 1.3px);
+  background-size: 20px 20px;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.red-controles {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0.6rem 1rem 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.red-controles button {
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.25rem 0.55rem;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+
+.red-controles button:hover,
+.red-controles button.activo {
+  color: var(--accent-green);
+  border-color: var(--accent-green);
+}
+
+.red-mapa-contenedor {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0.15rem 0.75rem 0;
+}
+
+.red-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 445px;
+  user-select: none;
+  font-family: var(--font-mono);
+}
+
+/* Zonas VLAN discontinuas */
+.vlan-zona {
+  stroke-width: 1.8;
+  stroke-dasharray: 7 5;
+  transition: stroke-opacity 0.25s ease, fill-opacity 0.25s ease;
+}
+
+.vlan-zona.vlan-10 {
+  stroke: var(--accent-purple);
+  fill: var(--vlan10-fill);
+}
+
+.vlan-zona.vlan-20 {
+  stroke: var(--accent-green);
+  fill: var(--vlan20-fill);
+}
+
+.vlan-zona.vlan-30 {
+  stroke: var(--accent-slate);
+  fill: var(--vlan30-fill);
+}
+
+.vlan-titulo {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.vlan-titulo.vlan-10 { fill: var(--accent-purple); }
+.vlan-titulo.vlan-20 { fill: var(--accent-green); }
+.vlan-titulo.vlan-30 { fill: var(--accent-slate); }
+
+.vlan-subred {
+  fill: var(--text-muted);
+  font-size: 12.5px;
+}
+
+/* Enlaces de red por VLAN y Trunk */
+.enlace-red {
+  stroke-width: 2.1;
+  transition: stroke 0.25s ease, stroke-width 0.25s ease, filter 0.25s ease;
+}
+
+.enlace-red.vlan-10 { stroke: var(--accent-purple); }
+.enlace-red.vlan-20 { stroke: var(--accent-green); }
+.enlace-red.vlan-30 { stroke: var(--accent-slate); }
+
+.enlace-trunk {
+  stroke: var(--accent-orange);
+  stroke-width: 3.2;
+}
+
+.enlace-red.resaltado,
+.enlace-trunk.resaltado {
+  stroke: var(--ring-orange);
+  stroke-width: 3.2;
+  filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.55));
+}
+
+/* Nodos interactivos y de infraestructura */
+.nodo-red {
+  cursor: pointer;
+  outline: none;
+}
+
+.nodo-red .nodo-caja {
+  transition: filter 0.2s ease;
+}
+
+.nodo-red:hover .nodo-caja,
+.nodo-red:focus-visible .nodo-caja {
+  filter: brightness(1.2);
+}
+
+.nodo-titulo {
+  fill: var(--text);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.nodo-ip {
+  fill: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+
+.nodo-subif {
+  fill: var(--text-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.trunk-label {
+  fill: var(--text-muted);
+  font-size: 12px;
+}
+
+.anillo-activo {
+  fill: none;
+  stroke: var(--ring-orange);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: girar-anillo 18s linear infinite;
+}
+
+@keyframes girar-anillo {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.paquete-animado {
+  fill: var(--ring-orange);
+  filter: drop-shadow(0 0 6px var(--ring-orange));
+  pointer-events: none;
+}
+
+/* Consola ping inferior del mapa */
+.red-ping-bar {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0.25rem 1.25rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.red-ping-bar p {
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ping-prompt {
+  color: var(--accent-green);
+  font-weight: 600;
+}
+
+.ping-cmd {
+  color: var(--text);
+}
+
+.ping-reply {
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   Contenido principal (<main>)
+   ========================================================= */
+
+main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 1.75rem 1.25rem 3.5rem;
+}
+
+h1, h2, h3 {
+  color: var(--text);
+  line-height: 1.25;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+h1 {
+  font-size: 1.9rem;
+  font-family: var(--font-mono);
+}
+
+h2 {
+  font-size: 1.3rem;
+  font-family: var(--font-mono);
+  color: var(--accent-green);
+}
+
+p {
+  color: var(--text);
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--accent-green);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Terminal en index.html */
+.terminal {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+.terminal p {
+  margin: 0.25rem 0;
+}
+
+.terminal .prompt {
+  color: var(--accent-green);
+  font-weight: 700;
+  margin-right: 0.35rem;
+}
+
+.cursor {
+  display: inline-block;
+  width: 9px;
+  height: 1.05em;
+  background-color: var(--accent-green);
+  vertical-align: text-bottom;
+  animation: parpadeo 1s steps(1) infinite;
+}
+
+@keyframes parpadeo {
+  50% { opacity: 0; }
+}
+
+/* Rejilla de proyectos */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.15rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.2rem;
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-green);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.12);
+  text-decoration: none;
+}
+
+.tarjeta h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  color: var(--accent-green);
+}
+
+.tarjeta p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Etiquetas de tecnologías */
+.etiquetas {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.etiquetas li {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background-color: rgba(16, 185, 129, 0.12);
+  color: var(--accent-green);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+/* Enlace/botón volver */
+.volver {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background-color: var(--bg-elevated);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.volver::before {
+  content: "← ";
+  color: var(--accent-green);
+}
+
+.volver:hover {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  text-decoration: none;
+}
+
+/* Datos de contacto y formulario */
+.datos {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+}
+
+.datos li {
+  padding: 0.4rem 0;
+  color: var(--text-muted);
+}
+
+#formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 520px;
+}
+
+#formulario label {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+#formulario input,
+#formulario textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-elevated);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+
+#formulario input:focus,
+#formulario textarea:focus {
+  outline: none;
+  border-color: var(--accent-green);
+}
+
+#formulario button {
+  align-self: flex-start;
+  margin-top: 0.35rem;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 7px;
+  background-color: var(--accent-green);
+  color: #06110e;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+#formulario button:hover {
+  filter: brightness(1.1);
+}
+
+#gracias {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 7px;
+  border: 1px solid var(--accent-green);
+  background-color: rgba(16, 185, 129, 0.12);
+  color: var(--accent-green);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .red-ping-bar {
+    font-size: 0.74rem;
+    padding: 0.25rem 0.75rem 0.75rem;
+  }
+  h1 {
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<script>try{document.documentElement.dataset.tema=localStorage.getItem("tema")||"oscuro"}catch(e){document.documentElement.dataset.tema="oscuro"}</script>
+<title>TA05</title>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="inicio">
+<script src="js/main.js"></script>
+<main>
+  <div class="terminal">
+    <p><span class="prompt">$</span> date</p>
+    <p><span id="icono"></span> <span id="reloj"></span></p>
+    <p><span class="prompt">$</span> whoami</p>
+    <p es="Estudiantes de ASIX · Administración de Sistemas Informáticos en Red" ca="Estudiants d'ASIX · Administració de Sistemes Informàtics en Xarxa" en="ASIX students · Network Systems Administration"></p>
+    <p><span class="prompt">$</span> <span class="cursor"></span></p>
+  </div>
+  <h1 id="saludo"></h1>
+  <p es="Bienvenido/a a nuestro portfolio. Cada página es una estación: pulsa una del mapa y el tren te lleva hasta allí."
+     ca="Benvingut/da al nostre portfolio. Cada pàgina és una estació: prem-ne una del mapa i el tren t'hi porta."
+     en="Welcome to our portfolio. Every page is a station: tap one on the map and the train takes you there."></p>
+  <h2 es="Proyectos destacados" ca="Projectes destacats" en="Featured projects"></h2>
+  <div class="rejilla">
+    <a class="tarjeta" href="proyecto1.html"><h3 es="Proyecto 1" ca="Projecte 1" en="Project 1"></h3>
+      <p es="Descripción breve del primer proyecto." ca="Descripció breu del primer projecte." en="Short description of the first project."></p>
+      <ul class="etiquetas"><li>HTML</li><li>CSS</li><li>JS</li></ul></a>
+    <a class="tarjeta" href="proyecto2.html"><h3 es="Proyecto 2" ca="Projecte 2" en="Project 2"></h3>
+      <p es="Descripción breve del segundo proyecto." ca="Descripció breu del segon projecte." en="Short description of the second project."></p>
+      <ul class="etiquetas"><li>HTML</li><li>CSS</li><li>JS</li></ul></a>
+  </div>
+  <a class="volver" href="proyectos.html" es="Ver todos los proyectos" ca="Veure tots els projectes" en="See all projects"></a>
+</main>
+</body>
+</html>
